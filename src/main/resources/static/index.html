@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>ORM Практикум</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header class="topbar">
+    <a class="brand" href="#program" aria-label="ORM Практикум, программа курса">
+      <span class="brand-mark" aria-hidden="true">〈/〉</span>
+      <span>ORM Практикум</span>
+    </a>
+    <label class="identity"><span>Демо-пользователь</span><select id="person" disabled></select></label>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <label class="course-picker" for="course">Курс</label>
+      <select id="course" aria-label="Выберите курс" disabled></select>
+      <nav aria-label="Разделы курса">
+        <a href="#program" data-view="program">
+          <span class="nav-mark" aria-hidden="true">▤</span>Программа
+        </a>
+        <a href="#schedule" data-view="schedule">
+          <span class="nav-mark" aria-hidden="true">◷</span>Расписание
+        </a>
+        <a href="#work" data-view="work">
+          <span class="nav-mark" aria-hidden="true">▧</span>Задания
+        </a>
+        <a href="#quiz" data-view="quiz">
+          <span class="nav-mark" aria-hidden="true">☷</span>Тесты
+        </a>
+        <a href="#results" data-view="results">
+          <span class="nav-mark" aria-hidden="true">≣</span>Результаты
+        </a>
+      </nav>
+      <button id="new-course" class="button secondary" type="button" hidden>Создать курс</button>
+    </aside>
+    <main id="content" tabindex="-1" aria-busy="true">
+      <p class="empty">Загрузка платформы…</p>
+    </main>
+  </div>
+  <div id="notice" role="status" class="notice" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <div class="dialog-heading">
+        <h2 id="dialog-title"></h2>
+        <button id="close-dialog" type="button" class="button secondary">Закрыть</button>
+      </div>
+      <div id="dialog-fields"></div>
+      <p id="dialog-error" role="alert" hidden></p>
+      <button id="dialog-submit" type="submit" class="button primary">Сохранить</button>
+    </form>
+  </dialog>
+</body>
+</html>

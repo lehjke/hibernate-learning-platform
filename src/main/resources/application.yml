@@ -1,0 +1,13 @@
+spring:
+  profiles:
+    default: dev,demo
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate.default_batch_fetch_size: 16
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
