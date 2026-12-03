@@ -19,4 +19,10 @@ jobs:
           java-version: '17'
           cache: maven
       - run: mvn -B verify
-      - run: DB_PASSWORD=ci-config-check docker compose config --quiet
+      - name: Smoke test Docker Compose
+        env:
+          DB_PASSWORD: ci-ephemeral-password
+        run: |
+          trap 'docker compose down' EXIT
+          docker compose up --build -d --wait
+          curl --fail --silent --show-error --retry 20 --retry-all-errors --retry-delay 2             http://127.0.0.1:8080/api/courses | jq -e 'any(.[]; .title == "ORM и Hibernate")'

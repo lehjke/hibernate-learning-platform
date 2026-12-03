@@ -4,7 +4,7 @@
 
 ## Запуск
 
-Для запуска в контейнерах нужны Docker и Docker Compose. Выполните в каталоге проекта:
+Для запуска в контейнерах нужны Docker и Docker Compose. Выполните команды в каталоге проекта.
 
 ```bash
 cp .env.example .env
@@ -13,7 +13,7 @@ docker compose up --build -d
 
 Откройте [http://localhost:8080](http://localhost:8080). Сборка Maven выполняется внутри контейнера. Если порт занят, задайте `APP_PORT` или `DB_PORT` в `.env`. Для остановки выполните `docker compose down`. Данные сохраняются в томе PostgreSQL.
 
-Для запуска Maven на хосте нужны JDK 17+ и Maven 3.6.3+. Скопируйте `.env.example` в `.env`, затем выполните:
+Для запуска Maven на хосте нужны JDK 17+ и Maven 3.6.3+. Скопируйте `.env.example` в `.env` и запустите PostgreSQL и приложение.
 
 ```bash
 docker compose up -d --wait db
@@ -62,13 +62,15 @@ mvn spring-boot:run
 
 `GET /courses/{id}` возвращает дерево модулей, уроков и материалов. В расписании передавайте локальную дату и время по Москве, например `2026-12-10T18:30:00`. Для сроков сдачи `dueAt` используйте ISO 8601 со смещением или `Z`.
 
-Пример просмотра программы после первого запуска:
+### Просмотр программы
 
 ```bash
 curl -fsS http://localhost:8080/api/courses/1
 ```
 
-Тело `PUT /modules/{id}/quiz`:
+### Создание теста
+
+Отправьте структуру теста запросом `PUT /modules/{id}/quiz`.
 
 ```json
 {
@@ -87,7 +89,7 @@ curl -fsS http://localhost:8080/api/courses/1
 }
 ```
 
-Тело `POST /quizzes/{id}/submissions`:
+Отправьте ответы запросом `POST /quizzes/{id}/submissions`.
 
 ```json
 {"studentId": 2, "answers": [{"questionId": 7, "optionIds": [14]}]}
